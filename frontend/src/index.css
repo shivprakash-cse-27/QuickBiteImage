@@ -1,0 +1,38 @@
+@import "tailwindcss";
+/* rotation animation */
+
+body{
+  overflow-x: hidden;
+}
+
+
+@keyframes progressShrink {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-progress {
+  animation: progressShrink 4s linear forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px; /* thin scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* background */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1; /* scrollbar color */
+  border-radius: 10px; /* rounded */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888; /* hover effect */
+}

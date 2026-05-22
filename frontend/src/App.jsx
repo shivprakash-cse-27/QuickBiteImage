@@ -21,7 +21,7 @@ import Contact from "./pages/Contact.jsx";
 import SavedPosts from "./pages/SavedPosts.jsx";
 
 
-export const serverUrl ="http://localhost:8000"
+export const serverUrl ="https://quickbiteimage-backend.onrender.com" |"http://localhost:8000"
 
 const App = () => {
   

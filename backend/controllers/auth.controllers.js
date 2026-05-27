@@ -117,8 +117,8 @@ export const verifyEmailOtp = async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
@@ -169,8 +169,8 @@ export const signIn = async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "strict",
+      secure: true, // production me true
+      sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
@@ -379,8 +379,8 @@ export const googleAuth = async (req, res) => {
     // Cookie set
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false, // production me true
-      sameSite: "strict",
+      secure: true, // production me true
+      sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
 
@@ -429,8 +429,8 @@ export const githubAuth = async (req, res) => {
     // Cookie set
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false, // production me true
-      sameSite: "strict",
+      secure: true, // production me true
+      sameSite: "none",
       maxAge: 7 * 24 * 60 * 60 * 1000
     });
 

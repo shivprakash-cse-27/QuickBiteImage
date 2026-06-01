@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { Vibrant } from "node-vibrant/browser";
 import toast from "react-hot-toast";
 import PostCard from "./PostCard";
+import SkeletonDashboard from "../pages/SkeletonDashboard.jsx";
 
 const showPaymentToast = () => {
   toast.custom((t) => (
@@ -141,24 +142,24 @@ const UserDashboard = () => {
         console.error("Download failed:", error);
       }
     } else {
-      showPaymentToast();
+      // showPaymentToast();
 
       //==============RAZORPAY KEY ISSUE========================
-      // try {
-      //   const result = await axios.post(
-      //     `${serverUrl}/api/paid-post-download/paid-post-image-download`,
-      //     {postId: post._id },
-      //     { withCredentials: true }
-      //   );
+      try {
+        const result = await axios.post(
+          `${serverUrl}/api/paid-post-download/paid-post-image-download`,
+          {postId: post._id },
+          { withCredentials: true }
+        );
 
-      //   const orderId = result.data.orderId;
-      //   const razorOrder = result.data.razorOrder;
+        const orderId = result.data.orderId;
+        const razorOrder = result.data.razorOrder;
 
-      //   openRazorpayWindow(orderId, razorOrder, post);
+        openRazorpayWindow(orderId, razorOrder, post);
 
-      // } catch (error) {
-      //   console.error("Download paid image failed:", error);
-      // }
+      } catch (error) {
+        console.error("Download paid image failed:", error);
+      }
     }
   };
 
@@ -215,45 +216,9 @@ const UserDashboard = () => {
   }
 };
 
-  //==============RAZORPAY KEY ISSUE========================
-  //  const openRazorpayWindow = (orderId, razorOrder, post) => {
+ 
 
-  //   const options = {
-
-  //     key: "rzp_test_RAcgtscfNdp1cg",   // 👈 यहाँ change करना है
-
-  //     amount: razorOrder.amount,
-  //     currency: "INR",
-  //     name: "QuickBite",
-  //     description: "Image Purchase",
-  //     order_id: razorOrder.id,
-
-  //     handler: function (response) {
-  //       console.log("Payment Success:", response);
-
-  //       const link = document.createElement("a");
-  //       link.href = post.image;
-  //       link.download = `${post.title}.jpg`;
-  //       link.click();
-  //     },
-
-  //     theme: {
-  //       color: "#000"
-  //     }
-
-  //   };
-
-  //   const rzp = new window.Razorpay(options);
-  //   rzp.open();
-  // };
-
-  if (loading) {
-    return (
-      <div className="w-screen h-screen flex items-center justify-center text-xl font-semibold">
-        Loading Posts...
-      </div>
-    );
-  }
+ if (loading) return <SkeletonDashboard />;
 
   return (
     <div className="w-screen min-h-screen flex flex-col gap-8 bg-gray-50 text-gray-800">

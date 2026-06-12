@@ -7,6 +7,7 @@ import { Vibrant } from "node-vibrant/browser";
 import toast from "react-hot-toast";
 import PostCard from "./PostCard";
 import SkeletonDashboard from "../pages/SkeletonDashboard.jsx";
+import { Search } from "lucide-react";
 
 const showPaymentToast = () => {
   toast.custom((t) => (
@@ -33,17 +34,8 @@ const UserDashboard = () => {
   const [posts, setPosts] = useState([]);
   const [colors, setColors] = useState({});
   const [loading, setLoading] = useState(true);
-  const [tilt, setTilt] = React.useState({ x: 0, y: 0 });
-
-
-  const threshold = 12;
-
-  const handleMove = (e) => {
-    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - left) / width - 0.5;
-    const y = (e.clientY - top) / height - 0.5;
-    setTilt({ x: y * -threshold, y: x * threshold });
-  };
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
 
 
@@ -216,114 +208,131 @@ const UserDashboard = () => {
   }
 };
 
- 
+  const categories = [
+    { name: "All", label: "All Photos" },
+    { name: "Free", label: "Free" },
+    { name: "Paid", label: "Premium" },
+    { name: "Nature", label: "Nature" },
+    { name: "Animals", label: "Animals" },
+    { name: "Technology", label: "Technology" },
+    { name: "Food", label: "Food" },
+    { name: "People", label: "People" },
+  ];
 
- if (loading) return <SkeletonDashboard />;
+  const filteredPosts = posts.filter((post) => {
+    let matchesCategory = true;
+    if (selectedCategory === "Free") {
+      matchesCategory = post.type === "free";
+    } else if (selectedCategory === "Paid") {
+      matchesCategory = post.type === "paid";
+    } else if (selectedCategory !== "All") {
+      const cat = selectedCategory.toLowerCase();
+      matchesCategory =
+        post.title?.toLowerCase().includes(cat) ||
+        post.description?.toLowerCase().includes(cat);
+    }
+
+    const matchesSearch =
+      post.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.description?.toLowerCase().includes(searchQuery.toLowerCase());
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if (loading) return <SkeletonDashboard />;
 
   return (
-    <div className="w-screen min-h-screen flex flex-col gap-8 bg-gray-50 text-gray-800">
-      <div className="mt-2">
-        <Navbar scrollToPosts={scrollToPosts} />
-      </div>
+    <div className="w-full min-h-screen flex flex-col bg-gray-50 text-gray-800 pt-[72px]">
+      <Navbar scrollToPosts={scrollToPosts} />
 
+      {/* Unsplash-style Hero Section */}
       <div
-        className="
-    m-4 md:m-6 lg:m-10
-    gap-6 lg:gap-10
-    mt-10 lg:mt-14 mb-6
-    text-xl md:text-2xl font-semibold
-    relative flex flex-col lg:flex-row
-    items-start lg:items-start
-    justify-between
-    bg-cover bg-center
-    p-4 md:p-6 lg:p-8
-    rounded-xl
-  "
+        className="w-full h-[450px] relative flex flex-col items-center justify-center text-center px-6 bg-cover bg-center"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1506744038136-46273834b3fb')",
+            "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.55)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80')",
         }}
       >
-        {/* TEXT */}
-        <h1
-          className="
-      text-xl md:text-2xl lg:text-3xl
-      p-4 md:p-5 lg:p-6
-      w-full lg:w-fit
-      max-w-full lg:max-w-[650px]
-      bg-white/80 backdrop-blur-md
-      text-gray-900 rounded-xl shadow-lg
-      transition-all duration-500 ease-out
-      hover:text-blue-600 hover:scale-105 hover:shadow-xl
-      cursor-pointer
-    "
-        >
-          Discover high-quality, royalty-free photos and videos shared by talented
-          creators around the world. Download stunning visuals for your
-          projects—free for personal and commercial use, with no attribution
-          required. Create, design, and inspire without limits.
-        </h1>
+        <div className="relative z-10 max-w-3xl w-full flex flex-col items-center">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-4 drop-shadow">
+            QuickBiteImage
+          </h1>
+          <p className="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl font-light">
+            The internet’s source for beautiful, royalty-free images. Shared by creators around the world.
+          </p>
 
-        {/* IMAGE */}
-        <div
-          className="
-      flex-shrink-0
-      w-full lg:w-auto
-      rounded-xl shadow-xl overflow-hidden
-      transition-transform duration-200 ease-out
-      cursor-pointer
-    "
-          onMouseMove={handleMove}
-          onMouseLeave={() => setTilt({ x: 0, y: 0 })}
-          style={{
-            transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          }}
-        >
-          <img
-            src="https://wallpapers.com/images/hd/cute-corgi-pictures-y44cdrp4xqb8epv5.jpg"
-            alt=""
-            className="
-        w-full
-        max-w-full lg:w-[600px]
-        border border-none
-        rounded-lg
-      "
-          />
+          {/* Search Box */}
+          <div className="relative w-full max-w-2xl shadow-2xl rounded-xl overflow-hidden">
+            <span className="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400">
+              <Search size={22} />
+            </span>
+            <input
+              type="text"
+              placeholder="Search high-resolution photos..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-14 pr-5 py-4 bg-white text-gray-900 border-none outline-none text-base md:text-lg focus:ring-2 focus:ring-blue-500 transition"
+            />
+          </div>
         </div>
       </div>
 
-      <div className="m-6 mt-14 mb-6">
-        <h1 className="text-2xl font-semibold w-50  text-gray-900 hover:text-blue-500 ">
-          Free & Paid Posts
-        </h1>
+      {/* Sticky Category Tabs */}
+      <div className="sticky top-[72px] z-40 bg-white border-b border-gray-200 shadow-sm flex items-center justify-start md:justify-center gap-3 py-3 px-6 overflow-x-auto no-scrollbar">
+        {categories.map((cat) => (
+          <button
+            key={cat.name}
+            onClick={() => setSelectedCategory(cat.name)}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition whitespace-nowrap cursor-pointer ${
+              selectedCategory === cat.name
+                ? "bg-gray-900 text-white shadow-sm"
+                : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="m-6 mt-10 mb-4 px-2 md:px-6">
+        <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+          {selectedCategory === "All" ? "Featured Photos" : `${selectedCategory} Photos`}
+          <span className="text-sm font-normal text-gray-500">({filteredPosts.length} items)</span>
+        </h2>
       </div>
 
       {/* Masonry Grid */}
       <div
         ref={postRef}
-        className="m-6 columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
+        className="m-6 mt-2 px-2 md:px-6 columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
       >
-        {posts.length > 0 ? (
-          posts.map((post) => {
-  const baseColor = colors[post._id] || "#000";
+        {filteredPosts.length > 0 ? (
+          filteredPosts.map((post) => {
+            const baseColor = colors[post._id] || "#000";
 
-  return (
-    <PostCard
-      key={post._id}
-      post={post}
-      baseColor={baseColor}
-      userId={userId}
-      navigate={navigate}
-      handleLike={handleLike}
-      handleSave={handleSave}
-      handleDownload={handleDownload}
-    />
-  );
-})
+            return (
+              <PostCard
+                key={post._id}
+                post={post}
+                baseColor={baseColor}
+                userId={userId}
+                navigate={navigate}
+                handleLike={handleLike}
+                handleSave={handleSave}
+                handleDownload={handleDownload}
+              />
+            );
+          })
         ) : (
-          <p className="text-center text-xl font-semibold">
-            No Posts Found
-          </p>
+          <div className="col-span-full py-20 text-center flex flex-col items-center justify-center">
+            <p className="text-xl font-semibold text-gray-500">No Posts Found</p>
+            <button
+              onClick={() => { setSearchQuery(""); setSelectedCategory("All"); }}
+              className="mt-4 px-4 py-2 bg-gray-900 text-white rounded-lg text-sm font-semibold hover:bg-gray-800 transition"
+            >
+              Clear Filters
+            </button>
+          </div>
         )}
       </div>
     </div>

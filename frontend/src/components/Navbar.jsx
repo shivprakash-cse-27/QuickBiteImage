@@ -66,24 +66,19 @@ const Navbar = () => {
   const path = window.location.pathname;
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: showNav ? 0 : -120, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeInOut" }}
-      className={`fixed left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 
-      flex items-center justify-between px-6 py-4 rounded-full 
+    <nav
+      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300
+      flex items-center justify-between px-6 md:px-12 py-4 border-b
       ${scrolled
-          ? "bg-white/60 backdrop-blur-xl shadow-lg border border-white/30"
-          : "bg-white/50 backdrop-blur-xl border border-white/20"
+          ? "bg-white shadow-md border-gray-200"
+          : "bg-white/95 backdrop-blur-md border-gray-100"
         }`}
     >
 
 
       {/* Logo */}
-      <motion.div
-        whileHover={{ scale: 1.05 }}
+      <div
         onClick={() => navigate("/")}
-
         className="flex items-center gap-3 cursor-pointer"
       >
         <svg viewBox="0 0 32 32" className="w-8 h-8 text-blue-600" fill="currentColor">
@@ -96,128 +91,117 @@ const Navbar = () => {
         <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           QuickBiteImage
         </h1>
-      </motion.div>
+      </div>
 
 
       {/* Desktop Menu */}
-      <div className="hidden md:flex items-center gap-12 text-lg text-gray-700">
+      <div className="hidden md:flex items-center gap-8 text-base font-medium text-gray-700">
         {menuItems.map((item) => (
           <button
             key={item.name}
             onClick={() => navigate(item.path)}
-            className={`relative group transition ${path === item.path ? "text-blue-600" : ""
+            className={`relative group transition py-1 ${path === item.path ? "text-blue-600" : "hover:text-blue-600"
               }`}
           >
             {item.name}
-
             {/* underline animation */}
-            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-600 transition-all duration-300 group-hover:w-full"></span>
+            <span className={`absolute left-0 bottom-0 h-[2px] bg-blue-600 transition-all duration-300 ${path === item.path ? "w-full" : "w-0 group-hover:w-full"}`}></span>
           </button>
         ))}
       </div>
 
 
       {/* Right Side */}
-      <div className="flex gap-4 items-center">
+      <div className="flex gap-4 items-center relative">
         {!userData && (
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.9 }}
+          <button
             onClick={() => navigate("/contact")}
-            className="px-5 py-2 rounded-full border border-gray-300 hover:bg-gray-100"
+            className="px-5 py-2 rounded-full border border-gray-300 text-sm font-medium hover:bg-gray-100 transition duration-200"
           >
             Contact
-          </motion.button>
+          </button>
         )}
 
         {userData ? (
           <div className="hidden md:flex items-center gap-4">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.9 }}
+            <button
               onClick={() => navigate("/contact")}
-              className="px-5 py-2 rounded-full border border-gray-300 hover:bg-gray-100"
+              className="px-5 py-2 rounded-full border border-gray-300 text-sm font-medium hover:bg-gray-100 transition duration-200"
             >
               Contact
-            </motion.button>
+            </button>
 
             {/* Create/Post Button */}
-            {/* Create/Post */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.9 }}
+            <button
               onClick={() =>
                 navigate(isCreator ? "/post-creat" : "/creator-creat")
               }
-              className="flex items-center gap-1 px-5 py-2 rounded-full 
-              bg-gradient-to-r from-gray-900 to-gray-700 text-white shadow-md"
+              className="flex items-center gap-1 px-5 py-2 rounded-full text-sm font-medium
+              bg-gray-900 text-white shadow hover:bg-gray-800 transition duration-200 cursor-pointer"
             >
-              <IoMdAdd size={20} />
+              <IoMdAdd size={18} />
               {isCreator ? "Post" : "Create"}
-            </motion.button>
+            </button>
 
             {/* Dropdown */}
-             <AnimatePresence>
-        {open1 && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.9 }}
-            transition={{ duration: 0.25 }}
-            className="absolute top-[80px] right-4 w-[240px]
-            bg-white/70 backdrop-blur-2xl border border-white/20 
-            rounded-2xl shadow-2xl p-4 flex flex-col gap-3"
-          >
-              {isCreator && (
-                <button
-                  onClick={() => navigate("/creator-profile")}
-                  className="flex justify-center items-center gap-3 px-4 py-2 rounded-xl hover:bg-gray-100/70 transition"
+            <AnimatePresence>
+              {open1 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute top-[50px] right-0 w-[220px]
+                  bg-white border border-gray-200 
+                  rounded-xl shadow-lg p-3 flex flex-col gap-2 z-50"
                 >
-                  <CgProfile />
-                  Profile
-                </button>
+                  {isCreator && (
+                    <button
+                      onClick={() => { setOpen1(false); navigate("/creator-profile"); }}
+                      className="flex items-center gap-3 px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+                    >
+                      <CgProfile size={18} />
+                      Profile
+                    </button>
+                  )}
+
+                  <button
+                    onClick={() => { setOpen1(false); navigate("/saved-posts"); }}
+                    className="flex items-center gap-3 px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+                  >
+                    📌 Saved Posts
+                  </button>
+
+                  <button
+                    onClick={() => { setOpen1(false); handleLogOut(); }}
+                    className="w-full text-center bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+                  >
+                    Logout
+                  </button>
+                </motion.div>
               )}
-
-              <button
-                onClick={() => navigate("/saved-posts")}
-                className="px-4 py-2 rounded-xl hover:bg-blue-50 transition"
-              >
-                📌 Saved Posts
-              </button>
-
-              <button
-                onClick={handleLogOut}
-                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-full"
-              >
-                Logout
-              </button>
-            </motion.div>)}
             </AnimatePresence>
 
             {/* Avatar */}
-            <motion.div
-              whileHover={{ scale: 1.15 }}
-              whileTap={{ scale: 0.9 }}
+            <div
               onClick={() => setOpen1(!open1)}
               className="w-10 h-10 rounded-full flex items-center justify-center 
-              bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold cursor-pointer"
+              bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold cursor-pointer shadow hover:opacity-90 transition duration-200"
             >
               {userData?.fullName?.slice(0, 1)}
-            </motion.div>
+            </div>
           </div>
         ) : (
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.9 }}
+          <button
             onClick={() => navigate("/signin")}
-            className="px-5 py-2 rounded-full bg-gray-900 text-white hover:bg-gray-700"
+            className="px-5 py-2 rounded-full bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition duration-200"
           >
             SignIn
-          </motion.button>
+          </button>
         )}
 
         {/* Mobile Menu Button */}
-        <button onClick={() => setOpen(!open)} className="md:hidden">
+        <button onClick={() => setOpen(!open)} className="md:hidden text-2xl text-gray-700 focus:outline-none">
           ☰
         </button>
       </div>
@@ -225,70 +209,72 @@ const Navbar = () => {
        {/* Mobile Menu */}
       <AnimatePresence>
         {open && (
-           <motion.div
-  initial={{ opacity: 0, x: 100 }}
-  animate={{ opacity: 1, x: 0 }}
-  exit={{ opacity: 0, x: 100 }}
-  transition={{ duration: 0.3 }}
-  className="absolute top-24 right-0 mr-4 w-[250px]
-  bg-white/70 backdrop-blur-2xl border border-white/20 
-  shadow-2xl rounded-2xl flex flex-col items-center gap-4 py-6 px-4"
->
-  {menuItems.map((item) => (
-    <button
-      key={item.name}
-      onClick={() => navigate(item.path)}
-      className="w-full text-center py-2 rounded-lg hover:bg-gray-100 transition"
-    >
-      {item.name}
-    </button>
-  ))}
-
-  <button
-                onClick={() => navigate("/saved-posts")}
-                className="w-full py-2 border rounded-full text-center"
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="absolute top-16 left-0 right-0 w-full
+            bg-white border-b border-gray-200 
+            shadow-lg flex flex-col items-stretch gap-2 py-4 px-6 z-50"
+          >
+            {menuItems.map((item) => (
+              <button
+                key={item.name}
+                onClick={() => { setOpen(false); navigate(item.path); }}
+                className="w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
               >
-                📌 Saved Posts
+                {item.name}
               </button>
+            ))}
 
-  <button
-    onClick={() => navigate("/contact")}
-    className="w-full py-2 border rounded-full text-center"
-  >
-    Contact
-  </button>
+            <button
+              onClick={() => { setOpen(false); navigate("/saved-posts"); }}
+              className="w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+            >
+              📌 Saved Posts
+            </button>
 
-  <button
-    onClick={() =>
-      navigate(isCreator ? "/post-creat" : "/creator-creat")
-    }
-    className="w-full py-2 rounded-full bg-gray-900 text-white text-center"
-  >
-    {isCreator ? "Post" : "Create"}
-  </button>
+            <button
+              onClick={() => { setOpen(false); navigate("/contact"); }}
+              className="w-full text-left py-2 px-3 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
+            >
+              Contact
+            </button>
 
-  {isCreator && (
-    <button
-      onClick={() => navigate("/creator-profile")}
-      className="w-full flex justify-center items-center gap-2 py-2 rounded-full bg-gray-900 text-white"
-    >
-      <CgProfile />
-      Profile
-    </button>
-  )}
+            <button
+              onClick={() => {
+                setOpen(false);
+                navigate(isCreator ? "/post-creat" : "/creator-creat");
+              }}
+              className="w-full py-2 px-3 rounded-lg text-sm font-medium bg-gray-900 text-white text-center hover:bg-gray-800 transition"
+            >
+              {isCreator ? "Post" : "Create"}
+            </button>
 
-  <button
-    onClick={handleLogOut}
-    className="w-full py-2 rounded-full bg-red-600 text-white text-center"
-  >
-    Logout
-  </button>
+            {isCreator && (
+              <button
+                onClick={() => { setOpen(false); navigate("/creator-profile"); }}
+                className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 transition"
+              >
+                <CgProfile />
+                Profile
+              </button>
+            )}
 
+            {userData && (
+              <button
+                onClick={() => { setOpen(false); handleLogOut(); }}
+                className="w-full py-2 px-3 rounded-lg text-sm font-medium bg-red-600 text-white text-center hover:bg-red-700 transition"
+              >
+                Logout
+              </button>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
 
-    </motion.nav>
+    </nav>
   );
 };
 
